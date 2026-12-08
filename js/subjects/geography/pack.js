@@ -8,7 +8,7 @@ export default {
   id: 'geography', name: 'גיאוגרפיה', icon: '🗺️', appTitle: 'מבצע חוקרים ארץ',
   testDate: C.TEST_DATE,
   units: C.UNITS, overview: null, glossary: C.GLOSSARY,
-  topics: C.TOPICS, duels: C.DUELS, duelUnits: { ge1: [1, 2, 3] },
+  topics: C.TOPICS, duels: C.DUELS, duelUnits: { ge1: [1, 2, 3, 4], ge2: [5, 6, 7] },
   statements: C.STATEMENTS, sequences: C.SEQUENCES, boss: null, quotes: [], who: {}, refText: () => '',
   lessons: LESSONS, lessonKit: 'geography/kit.js',
   map: MAP,

@@ -1,6 +1,6 @@
 // מפת המשימה של "גיאוגרפיה – חוקרים ארץ": רקע של מפה וקווי רוחב/אורך. המנוע מצייר מעל הרקע את האזורים והמסלול.
 export const MAP = {
-  positions: { 1: [96, 70], 2: [264, 190], 3: [110, 320] },
+  positions: { 1: [96, 45], 2: [264, 115], 3: [96, 185], 4: [264, 255], 5: [96, 325], 6: [264, 395], 7: [96, 465] },
   background: `
     <defs><linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3a5a"/><stop offset="1" stop-color="#082a40"/></linearGradient>
       <radialGradient id="gglow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd36b" stop-opacity=".25"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>

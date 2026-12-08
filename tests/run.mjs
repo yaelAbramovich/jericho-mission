@@ -1602,13 +1602,13 @@ await test('היסטוריה: ששת השיעורים נפתרים עד הסוף
 // ===== 15. מקצוע גיאוגרפיה: חוקרים ארץ =====
 console.log('גיאוגרפיה');
 const GEOG = { subject: 'geography' };
-await test('גיאוגרפיה: כל המסכים נפתחים, 3 אזורים ו-3 נושאים, ובלי הפניות למקצועות אחרים', () => withPage(async page => {
+await test('גיאוגרפיה: כל המסכים נפתחים, 7 אזורים ו-7 נושאים, ובלי הפניות למקצועות אחרים', () => withPage(async page => {
   const go = (name, params = {}) => page.evaluate(([n, p]) => import('/js/app.js').then(m => m.go(n, p)), [name, params]);
   const texts = [], filled = async what => { await page.waitForFunction(() => (document.querySelector('.view') || { innerText: '' }).innerText.trim().length > 5, null, { timeout: 4000 }).catch(() => { throw new Error('מסך ריק: ' + what); }); texts.push(await page.locator('.view').innerText()); };
-  await go('map'); await filled('מפה'); eq(await page.locator('.zone').count(), 3, 'אזורים במפה'); eq(await page.title(), 'מבצע חוקרים ארץ', 'כותרת הדף');
-  for (let ch = 1; ch <= 3; ch++) { await go('zone', { ch }); await filled('אזור ' + ch); await go('story', { ch }); await page.waitForTimeout(150); await filled('תדריך ' + ch); }
-  await go('focus'); await filled('למבחן'); eq(await page.locator('.topic-btn').count(), 3, 'נושאי למבחן');
-  for (const id of ['geo-1', 'geo-2', 'geo-3']) { await go('topic', { id }); await filled(id); eq(await page.locator('.lesson-cta').count(), 1, 'כפתור שיעור ' + id); }
+  await go('map'); await filled('מפה'); eq(await page.locator('.zone').count(), 7, 'אזורים במפה'); eq(await page.title(), 'מבצע חוקרים ארץ', 'כותרת הדף');
+  for (let ch = 1; ch <= 7; ch++) { await go('zone', { ch }); await filled('אזור ' + ch); await go('story', { ch }); await page.waitForTimeout(150); await filled('תדריך ' + ch); }
+  await go('focus'); await filled('למבחן'); eq(await page.locator('.topic-btn').count(), 7, 'נושאי למבחן');
+  for (const id of ['geo-1', 'geo-2', 'geo-3', 'geo-4', 'geo-5', 'geo-6', 'geo-7']) { await go('topic', { id }); await filled(id); eq(await page.locator('.lesson-cta').count(), 1, 'כפתור שיעור ' + id); }
   await go('games'); await filled('משחקים'); await go('profile'); await filled('פרופיל'); await go('pass'); await page.waitForSelector('.passv');
   const hit = /יהושע|יריחו|עשרוני|טכנולוגי|קלט|פלט|מנסרה|פוליס/.exec(texts.join('\n')); ok(!hit, `מסכי גיאוגרפיה מזכירים מקצוע אחר: "${hit && hit[0]}"`);
 }, { storage: seed(GEOG) }));
@@ -1617,11 +1617,11 @@ await test('גיאוגרפיה: לכל שאלה בדו-קרב 4 תשובות ש�
     for (const d of Object.values(PACK.duels)) for (const i of d.ideas) for (const q of i.qs) if (new Set([q.a, ...q.w]).size !== 4) bad.push(q.q);
     const units = new Set(Object.values(PACK.duels).flatMap(d => d.ideas.map(i => i.unit)));
     return { bad, units: [...units].sort().join(), st: PACK.statements.length }; });
-  ok(!r.bad.length, 'שאלות עם תשובות כפולות: ' + r.bad.join('|')); eq(r.units, '1,2,3', 'יחידות בדו-קרבים'); ok(r.st >= 30, 'משפטים: ' + r.st);
+  ok(!r.bad.length, 'שאלות עם תשובות כפולות: ' + r.bad.join('|')); eq(r.units, '1,2,3,4,5,6,7', 'יחידות בדו-קרבים'); ok(r.st >= 30, 'משפטים: ' + r.st);
 }, { storage: seed(GEOG) }));
 const geogCases = [];
-for (const ch of [0, 1, 2, 3]) { const label = ch ? `נושא ${ch}` : 'כל הנושאים'; geogCases.push([`גיאוגרפיה · פנדלים · ${label}`, 'hunter', { chapter: ch, mode: 'trivia', count: 2 }], [`גיאוגרפיה · הסערה · ${label}`, 'swipe', { chapter: ch, duration: 3 }], [`גיאוגרפיה · בונים את הקו · ${label}`, 'order', { chapter: ch, count: 1 }]); }
-geogCases.push(['גיאוגרפיה · מבחן הסיכום', 'exam', { swipeSeconds: 3 }], ['גיאוגרפיה · דו-קרב', 'duel', { topic: 'ge1' }]);
+for (const ch of [0, 1, 2, 3, 4, 5, 6, 7]) { const label = ch ? `נושא ${ch}` : 'כל הנושאים'; geogCases.push([`גיאוגרפיה · פנדלים · ${label}`, 'hunter', { chapter: ch, mode: 'trivia', count: 2 }], [`גיאוגרפיה · הסערה · ${label}`, 'swipe', { chapter: ch, duration: 3 }], [`גיאוגרפיה · בונים את הקו · ${label}`, 'order', { chapter: ch, count: 1 }]); }
+geogCases.push(['גיאוגרפיה · מבחן הסיכום', 'exam', { swipeSeconds: 3 }], ['גיאוגרפיה · דו-קרב 1', 'duel', { topic: 'ge1' }], ['גיאוגרפיה · דו-קרב 2', 'duel', { topic: 'ge2' }]);
 await pool(geogCases, 4, async ([name, key, opts]) => {
   const t0 = Date.now();
   try {
@@ -1632,11 +1632,11 @@ await pool(geogCases, 4, async ([name, key, opts]) => {
     results.push({ name, ok: true }); console.log(`  ✓ ${name} (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
   } catch (e) { results.push({ name, ok: false, e }); console.log(`  ✗ ${name}\n      ${String(e.message).split('\n').join('\n      ')}`); }
 });
-await test('גיאוגרפיה: שלושת השיעורים נפתרים עד הסוף, אין גלישה ב-320px, XP פעם אחת', () => withPage(async page => {
+await test('גיאוגרפיה: שבעת השיעורים נפתרים עד הסוף, אין גלישה ב-320px, XP פעם אחת', () => withPage(async page => {
   const go = (name, params = {}) => page.evaluate(([n, p]) => import('/js/app.js').then(m => m.go(n, p)), [name, params]);
   const xp = () => page.evaluate(() => JSON.parse(localStorage.getItem('jericho.v1')).xp), x0 = await xp();
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const [id, topic] of [['location', 'geo-1'], ['borders', 'geo-2'], ['regions', 'geo-3']]) {
+  for (const [id, topic] of [['location', 'geo-1'], ['borders', 'geo-2'], ['regions', 'geo-3'], ['map', 'geo-4'], ['landscape', 'geo-5'], ['heights', 'geo-6'], ['units', 'geo-7']]) {
     await go('lesson', { id, topic }); await page.waitForSelector('.lesson-stage .step'); const n = await page.locator('.dots i').count();
     for (let i = 0; i < n; i++) {
       const over = await page.evaluate(() => { const d = document.documentElement, s = document.querySelector('.lesson-stage'); return d.scrollWidth - d.clientWidth + s.scrollWidth - s.clientWidth; });
@@ -1647,7 +1647,7 @@ await test('גיאוגרפיה: שלושת השיעורים נפתרים עד ה
     }
     await page.waitForSelector('.lesson-end');
   }
-  eq(await xp() - x0, 120, 'XP אחרי שלושה שיעורים');
+  eq(await xp() - x0, 360, 'XP אחרי שבעה שיעורים');
 }, { storage: seed(GEOG) }));
 
 // ===== סיכום =====
